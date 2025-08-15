@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perpustakaan Sekolah SMA Negeri 1 Capkala</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .marquee {
+            overflow: hidden;
+            white-space: nowrap;
+            box-sizing: border-box;
+        }
+        
+        .marquee-text {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 30s linear infinite;
+        }
+        
+        @keyframes marquee {
+            0% {
+                transform: translate3d(100%, 0, 0);
+            }
+            100% {
+                transform: translate3d(-100%, 0, 0);
+            }
+        }
+        
+        .login-form {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .main-bg {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .sidebar {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+        
+        .table-striped tbody tr:nth-child(odd) {
+            background-color: #f8f9fa;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 20px;
+            border: none;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close:hover {
+            color: black;
+        }
+        
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+        }
+        
+        .print-only {
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="main-bg min-h-screen">
+    <!-- Login Page -->
+    <div id="loginPage" class="min-h-screen flex items-center justify-center login-form">
+        <div class="bg-white p-8 rounded-lg shadow-2xl w-96">
+            <div class="text-center mb-8">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/73702022-7192-4865-9d4d-2d895bf45a33.png" alt="Logo SMA Negeri 1 Capkala dengan lambang sekolah dan buku terbuka" class="mx-auto mb-4 rounded-full">
+                <h2 class="text-2xl font-bold text-gray-800">Perpustakaan Digital</h2>
+                <p class="text-gray-600">SMA Negeri 1 Capkala</p>
+                <p class="text-sm text-gray-500">Kabupaten Bengkayang, Kalimantan Barat</p>
+            </div>
+
+            <div class="mb-4">
+                <button id="loginTab" class="w-1/2 py-2 bg-blue-500 text-white rounded-l-lg">Login</button>
+                <button id="registerTab" class="w-1/2 py-2 bg-gray-300 text-gray-700 rounded-r-lg">Register</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Username</label>
+                    <input type="text" id="loginUsername" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                </div>
+                <div>
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Password</label>
+                    <input type="password" id="loginPassword" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                </div>
+                <button type="submit" class="w-full btn-primary text-white py-2 rounded-lg">Login</button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" class="space-y-4 hidden">
+                <div>
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Nama Lengkap</label>
+                    <input type="text" id="regName" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                </div>
+                <div>
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Username</label>
+                    <input type="text" id="regUsername" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                </div>
+                <div>
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Password</label>
+                    <input type="password" id="regPassword" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                </div>
+                <div>
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Konfirmasi Password</label>
+                    <input type="password" id="regConfirmPassword" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                </div>
+                <button type="submit" class="w-full btn-primary text-white py-2 rounded-lg">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="hidden">
+        <!-- Header with Running Text -->
+        <header class="bg-blue-900 text-white">
+            <div class="container mx-auto px-4 py-3">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center space-x-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2e5b04cf-2109-4c35-a781-0c2ed3925b5e.png" alt="Logo sekolah dengan lambang garuda dan buku" class="rounded-full">
+                        <div>
+                            <h1 class="text-xl font-bold">Perpustakaan Digital SMA Negeri 1 Capkala</h1>
+                            <p class="text-sm">Kabupaten Bengkayang, Kalimantan Barat</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div id="currentTime" class="text-sm"></div>
+                        <button id="logoutBtn" class="bg-red-500 hover:bg-red-600 px-3 py-1 rounded text-sm mt-1">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="marquee bg-blue-800 py-2">
+                <div class="marquee-text text-yellow-300">
+                    <span id="marqueeText">Selamat datang di Perpustakaan Digital SMA Negeri 1 Capkala - Membaca adalah jendela dunia - Mari budayakan gemar membaca untuk masa depan yang cerah</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="flex">
+            <!-- Sidebar -->
+            <nav class="sidebar w-64 min-h-screen text-white no-print">
+                <div class="p-4">
+                    <ul class="space-y-2">
+                        <li><a href="#" onclick="showPage('dashboard')" class="flex items-center space-x-3 p-3 rounded hover:bg-gray-700"><i class="fas fa-home"></i><span>Dashboard</span></a></li>
+                        <li><a href="#" onclick="showPage('searchBooks')" class="flex items-center space-x-3 p-3 rounded hover:bg-gray-700"><i class="fas fa-search"></i><span>Pencarian Buku</span></a></li>
+                        <li><a href="#" onclick="showPage('bookList')" class="flex items-center space-x-3 p-3 rounded hover:bg-gray-700"><i class="fas fa-list"></i><span>Daftar Buku</span></a></li>
+                        <li><a href="#" onclick="showPage('addBook')" class="flex items-center space-x-3 p-3 rounded hover:bg-gray-700"><i class="fas fa-plus"></i><span>Tambah Buku</span></a></li>
+                        <li><a href="#" onclick="showPage('memberList')" class="flex items-center space-x-3 p-3 rounded hover:bg-gray-700"><i class="fas fa-users"></i><span>Daftar Anggota</span></a></li>
+                        <li><a href="#" onclick="showPage('addMember')" class="flex items-center space-x-3 p-3 rounded hover:bg-gray-700"><i class="fas fa-user-plus"></i><span>Tambah Anggota</span></a></li>
+                        <li><a href="#" onclick="showPage('teacherList')" class="flex items-center space-x-3 p-3 rounded hover:bg-gray-700"><i class="fas fa-chalkboard-teacher"></i><span>Daftar Guru</span></a></li>
+                        <li><a href="#" onclick="showPage('addTeacher')" class="flex items-center space-x-3 p-3 rounded hover:bg-gray-700"><i class="fas fa-user-tie"></i><span>Tambah Guru</span></a></li>
+                        <li><a href="#" onclick="showPage('borrowBook')" class="flex items-center space-x-3 p-3 rounded hover:bg-gray-700"><i class="fas fa-hand-holding"></i><span>Pinjam Buku</span></a></li>
+                        <li><a href="#" onclick="showPage('returnBook')" class="flex items-center space-x-3 p-3 rounded hover:bg-gray-700"><i class="fas fa-undo"></i><span>Kembalikan Buku</span></a></li>
+                        <li><a href="#" onclick="showPage('fines')" class="flex items-center space-x-3 p-3 rounded hover:bg-gray-700"><i class="fas fa-money-bill"></i><span>Denda</span></a></li>
+                        <li>
+                            <div class="p-3 text-yellow-300 font-semibold">Laporan</div>
+                            <ul class="ml-4 space-y-1">
+                                <li><a href="#" onclick="showPage('weeklyBorrowReport')" class="flex items-center space-x-3 p-2 rounded hover:bg-gray-700 text-sm"><i class="fas fa-chart-line"></i><span>Pinjam Mingguan</span></a></li>
+                                <li><a href="#" onclick="showPage('monthlyBorrowReport')" class="flex items-center space-x-3 p-2 rounded hover:bg-gray-700 text-sm"><i class="fas fa-chart-bar"></i><span>Pinjam Bulanan</span></a></li>
+                                <li><a href="#" onclick="showPage('weeklyReturnReport')" class="flex items-center space-x-3 p-2 rounded hover:bg-gray-700 text-sm"><i class="fas fa-clipboard-list"></i><span>Kembali Mingguan</span></a></li>
+                                <li><a href="#" onclick="showPage('monthlyReturnReport')" class="flex items-center space-x-3 p-2 rounded hover:bg-gray-700 text-sm"><i class="fas fa-clipboard-check"></i><span>Kembali Bulanan</span></a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="flex-1 p-6">
+                <!-- Dashboard -->
+                <div id="dashboard" class="page">
+                    <h2 class="text-3xl font-bold mb-6 text-gray-800">Dashboard</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="card-hover bg-gradient-to-r from-blue-500 to-blue-600 text-white p-6 rounded-lg">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="text-lg font-semibold">Total Buku</h3>
+                                    <p class="text-3xl font-bold" id="totalBooks">150</p>
+                                </div>
+                                <i class="fas fa-book text-4xl opacity-80"></i>
+                            </div>
+                        </div>
+                        <div class="card-hover bg-gradient-to-r from-green-500 to-green-600 text-white p-6 rounded-lg">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="text-lg font-semibold">Total Anggota</h3>
+                                    <p class="text-3xl font-bold" id="totalMembers">85</p>
+                                </div>
+                                <i class="fas fa-users text-4xl opacity-80"></i>
+                            </div>
+                        </div>
+                        <div class="card-hover bg-gradient-to-r from-yellow-500 to-yellow-600 text-white p-6 rounded-lg">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="text-lg font-semibold">Buku Dipinjam</h3>
+                                    <p class="text-3xl font-bold" id="borrowedBooks">32</p>
+                                </div>
+                                <i class="fas fa-hand-holding text-4xl opacity-80"></i>
+                            </div>
+                        </div>
+                        <div class="card-hover bg-gradient-to-r from-red-500 to-red-600 text-white p-6 rounded-lg">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="text-lg font-semibold">Total Denda</h3>
+                                    <p class="text-3xl font-bold">Rp <span id="totalFines">50,000</span></p>
+                                </div>
+                                <i class="fas fa-money-bill text-4xl opacity-80"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-lg shadow-lg">
+                            <h3 class="text-xl font-bold mb-4 text-gray-800">Buku Terpopuler</h3>
+                            <div class="space-y-3">
+                                <div class="flex items-center space-x-3">
+                                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1d01e9bc-9c3f-4fd9-959b-df4b2a987ce1.png" alt="Cover buku Laskar Pelangi dengan gambar anak-anak sekolah di pantai" class="rounded">
+                                    <div>
+                                        <h4 class="font-semibold">Laskar Pelangi</h4>
+                                        <p class="text-sm text-gray-600">Andrea Hirata</p>
+                                        <p class="text-xs text-green-600">25 kali dipinjam</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/15d4d861-ad83-47d1-9182-caa1a53bb7d0.png" alt="Cover buku Bumi Manusia dengan ilustrasi perjuangan kemerdekaan Indonesia" class="rounded">
+                                    <div>
+                                        <h4 class="font-semibold">Bumi Manusia</h4>
+                                        <p class="text-sm text-gray-600">Pramoedya Ananta Toer</p>
+                                        <p class="text-xs text-green-600">20 kali dipinjam</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-lg shadow-lg">
+                            <h3 class="text-xl font-bold mb-4 text-gray-800">Aktivitas Terakhir</h3>
+                            <div class="space-y-3">
+                                <div class="flex items-center space-x-3 p-3 bg-blue-50 rounded">
+                                    <i class="fas fa-book text-blue-500"></i>
+                                    <div>
+                                        <p class="text-sm">Ahmad meminjam "Matematika Kelas XII"</p>
+                                        <p class="text-xs text-gray-500">2 jam yang lalu</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-3 p-3 bg-green-50 rounded">
+                                    <i class="fas fa-undo text-green-500"></i>
+                                    <div>
+                                        <p class="text-sm">Siti mengembalikan "Biologi SMA"</p>
+                                        <p class="text-xs text-gray-500">4 jam yang lalu</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search Books -->
+                <div id="searchBooks" class="page hidden">
+                    <h2 class="text-3xl font-bold mb-6 text-gray-800">Pencarian Buku</h2>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                            <input type="text" id="searchTitle" placeholder="Judul Buku" class="px-4 py-2 border rounded-lg focus:outline-none focus:border-blue-500">
+                            <input type="text" id="searchAuthor" placeholder="Pengarang" class="px-4 py-2 border rounded-lg focus:outline-none focus:border-blue-500">
+                            <select id="searchCategory" class="px-4 py-2 border rounded-lg focus:outline-none focus:border-blue-500">
+                                <option value="">Semua Kategori</option>
+                                <option value="fiksi">Fiksi</option>
+                                <option value="non-fiksi">Non-Fiksi</option>
+                                <option value="pelajaran">Pelajaran</option>
+                                <option value="referensi">Referensi</option>
+                            </select>
+                        </div>
+                        <button onclick="searchBooks()" class="btn-primary text-white px-6 py-2 rounded-lg">
+                            <i class="fas fa-search"></i> Cari Buku
+                        </button>
+
+                        <div id="searchResults" class="mt-6">
+                            <!-- Search results will be displayed here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Book List -->
+                <div id="bookList" class="page hidden">
+                    <h2 class="text-3xl font-bold mb-6 text-gray-800">Daftar Buku</h2>
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div class="p-4 bg-gray-50 border-b">
+                            <button onclick="openModal('addBookModal')" class="btn-primary text-white px-4 py-2 rounded-lg">
+                                <i class="fas fa-plus"></i> Tambah Buku
+                            </button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full table-striped">
+                                <thead class="bg-gray-100">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Kode</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Judul</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Pengarang</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Kategori</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Stok</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bookTableBody">
+                                    <!-- Book data will be inserted here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Book -->
+                <div id="addBook" class="page hidden">
+                    <h2 class="text-3xl font-bold mb-6 text-gray-800">Tambah Buku</h2>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <form id="addBookForm" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Kode Buku</label>
+                                <input type="text" id="bookCode" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Judul Buku</label>
+                                <input type="text" id="bookTitle" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Pengarang</label>
+                                <input type="text" id="bookAuthor" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Penerbit</label>
+                                <input type="text" id="bookPublisher" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Tahun Terbit</label>
+                                <input type="number" id="bookYear" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Kategori</label>
+                                <select id="bookCategory" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                                    <option value="">Pilih Kategori</option>
+                                    <option value="fiksi">Fiksi</option>
+                                    <option value="non-fiksi">Non-Fiksi</option>
+                                    <option value="pelajaran">Pelajaran</option>
+                                    <option value="referensi">Referensi</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Jumlah Stok</label>
+                                <input type="number" id="bookStock" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Lokasi Rak</label>
+                                <input type="text" id="bookLocation" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                            </div>
+                            <div class="md:col-span-2">
+                                <button type="submit" class="btn-primary text-white px-6 py-2 rounded-lg">
+                                    <i class="fas fa-save"></i> Simpan Buku
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Member List -->
+                <div id="memberList" class="page hidden">
+                    <h2 class="text-3xl font-bold mb-6 text-gray-800">Daftar Anggota</h2>
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div class="p-4 bg-gray-50 border-b">
+                            <button onclick="openModal('addMemberModal')" class="btn-primary text-white px-4 py-2 rounded-lg">
+                                <i class="fas fa-user-plus"></i> Tambah Anggota
+                            </button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full table-striped">
+                                <thead class="bg-gray-100">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">ID</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Nama</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Kelas</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">No. HP</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Email</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="memberTableBody">
+                                    <!-- Member data will be inserted here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Member -->
+                <div id="addMember" class="page hidden">
+                    <h2 class="text-3xl font-bold mb-6 text-gray-800">Tambah Anggota</h2>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <form id="addMemberForm" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">ID Anggota</label>
+                                <input type="text" id="memberId" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Nama Lengkap</label>
+                                <input type="text" id="memberName" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Kelas</label>
+                                <select id="memberClass" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                                    <option value="">Pilih Kelas</option>
+                                    <option value="X IPA 1">X IPA 1</option>
+                                    <option value="X IPA 2">X IPA 2</option>
+                                    <option value="X IPS 1">X IPS 1</option>
+                                    <option value="XI IPA 1">XI IPA 1</option>
+                                    <option value="XI IPA 2">XI IPA 2</option>
+                                    <option value="XI IPS 1">XI IPS 1</option>
+                                    <option value="XII IPA 1">XII IPA 1</option>
+                                    <option value="XII IPA 2">XII IPA 2</option>
+                                    <option value="XII IPS 1">XII IPS 1</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">No. HP</label>
+                                <input type="tel" id="memberPhone" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Email</label>
+                                <input type="email" id="memberEmail" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Alamat</label>
+                                <textarea id="memberAddress" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" rows="3"></textarea>
+                            </div>
+                            <div class="md:col-span-2">
+                                <button type="submit" class="btn-primary text-white px-6 py-2 rounded-lg">
+                                    <i class="fas fa-save"></i> Simpan Anggota
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Teacher List -->
+                <div id="teacherList" class="page hidden">
+                    <h2 class="text-3xl font-bold mb-6 text-gray-800">Daftar Guru</h2>
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div class="p-4 bg-gray-50 border-b">
+                            <button onclick="openModal('addTeacherModal')" class="btn-primary text-white px-4 py-2 rounded-lg">
+                                <i class="fas fa-user-tie"></i> Tambah Guru
+                            </button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full table-striped">
+                                <thead class="bg-gray-100">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">NIP</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Nama</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Mata Pelajaran</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">No. HP</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Email</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="teacherTableBody">
+                                    <!-- Teacher data will be inserted here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Teacher -->
+                <div id="addTeacher" class="page hidden">
+                    <h2 class="text-3xl font-bold mb-6 text-gray-800">Tambah Guru</h2>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <form id="addTeacherForm" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">NIP</label>
+                                <input type="text" id="teacherNip" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Nama Lengkap</label>
+                                <input type="text" id="teacherName" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Mata Pelajaran</label>
+                                <input type="text" id="teacherSubject" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">No. HP</label>
+                                <input type="tel" id="teacherPhone" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Email</label>
+                                <input type="email" id="teacherEmail" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Alamat</label>
+                                <textarea id="teacherAddress" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" rows="3"></textarea>
+                            </div>
+                            <div class="md:col-span-2">
+                                <button type="submit" class="btn-primary text-white px-6 py-2 rounded-lg">
+                                    <i class="fas fa-save"></i> Simpan Guru
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Borrow Book -->
+                <div id="borrowBook" class="page hidden">
+                    <h2 class="text-3xl font-bold mb-6 text-gray-800">Pinjam Buku</h2>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <form id="borrowBookForm" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">ID Anggota</label>
+                                <input type="text" id="borrowMemberId" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Kode Buku</label>
+                                <input type="text" id="borrowBookCode" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Tanggal Pinjam</label>
+                                <input type="date" id="borrowDate" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Tanggal Kembali</label>
+                                <input type="date" id="returnDate" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                            </div>
+                            <div class="md:col-span-2">
+                                <button type="submit" class="btn-primary text-white px-6 py-2 rounded-lg">
+                                    <i class="fas fa-hand-holding"></i> Pinjam Buku
+                                </button>
+                            </div>
+                        </form>
+
+                        <div class="mt-8">
+                            <h3 class="text-xl font-bold mb-4">Daftar Peminjaman Aktif</h3>
+                            <div class="overflow-x-auto">
+                                <table class="w-full table-striped">
+                                    <thead class="bg-gray-100">
+                                        <tr>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">ID Pinjam</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Anggota</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Buku</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Tgl Pinjam</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Tgl Kembali</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="borrowTableBody">
+                                        <!-- Borrow data will be inserted here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Return Book -->
+                <div id="returnBook" class="page hidden">
+                    <h2 class="text-3xl font-bold mb-6 text-gray-800">Kembalikan Buku</h2>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <form id="returnBookForm" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">ID Peminjaman</label>
+                                <input type="text" id="returnBorrowId" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Tanggal Pengembalian</label>
+                                <input type="date" id="actualReturnDate" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Kondisi Buku</label>
+                                <select id="bookCondition" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                                    <option value="">Pilih Kondisi</option>
+                                    <option value="baik">Baik</option>
+                                    <option value="rusak_ringan">Rusak Ringan</option>
+                                    <option value="rusak_berat">Rusak Berat</option>
+                                    <option value="hilang">Hilang</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Denda (Rp)</label>
+                                <input type="number" id="fineAmount" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" readonly>
+                            </div>
+                            <div class="md:col-span-2">
+                                <button type="submit" class="btn-primary text-white px-6 py-2 rounded-lg">
+                                    <i class="fas fa-undo"></i> Kembalikan Buku
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Fines -->
+                <div id="fines" class="page hidden">
+                    <h2 class="text-3xl font-bold mb-6 text-gray-800">Denda</h2>
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full table-striped">
+                                <thead class="bg-gray-100">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">ID</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Anggota</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Buku</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Jenis Denda</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Jumlah</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="fineTableBody">
+                                    <!-- Fine data will be inserted here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weekly Borrow Report -->
+                <div id="weeklyBorrowReport" class="page hidden">
+                    <h2 class="text-3xl font-bold mb-6 text-gray-800">Laporan Peminjaman Mingguan</h2>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <div class="flex justify-between items-center mb-6 no-print">
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Pilih Minggu</label>
+                                <input type="week" id="weeklyReportWeek" class="px-4 py-2 border rounded-lg focus:outline-none focus:border-blue-500">
+                            </div>
+                            <button onclick="generateWeeklyBorrowReport()" class="btn-primary text-white px-6 py-2 rounded-lg">
+                                <i class="fas fa-chart-line"></i> Generate Laporan
+                            </button>
+                            <button onclick="printReport('weeklyBorrowReport')" class="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg">
+                                <i class="fas fa-print"></i> Cetak
+                            </button>
+                        </div>
+                        <div id="weeklyBorrowReportContent">
+                            <!-- Report content will be generated here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monthly Borrow Report -->
+                <div id="monthlyBorrowReport" class="page hidden">
+                    <h2 class="text-3xl font-bold mb-6 text-gray-800">Laporan Peminjaman Bulanan</h2>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <div class="flex justify-between items-center mb-6 no-print">
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Pilih Bulan</label>
+                                <input type="month" id="monthlyReportMonth" class="px-4 py-2 border rounded-lg focus:outline-none focus:border-blue-500">
+                            </div>
+                            <button onclick="generateMonthlyBorrowReport()" class="btn-primary text-white px-6 py-2 rounded-lg">
+                                <i class="fas fa-chart-bar"></i> Generate Laporan
+                            </button>
+                            <button onclick="printReport('monthlyBorrowReport')" class="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg">
+                                <i class="fas fa-print"></i> Cetak
+                            </button>
+                        </div>
+                        <div id="monthlyBorrowReportContent">
+                            <!-- Report content will be generated here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weekly Return Report -->
+                <div id="weeklyReturnReport" class="page hidden">
+                    <h2 class="text-3xl font-bold mb-6 text-gray-800">Laporan Pengembalian Mingguan</h2>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <div class="flex justify-between items-center mb-6 no-print">
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Pilih Minggu</label>
+                                <input type="week" id="weeklyReturnReportWeek" class="px-4 py-2 border rounded-lg focus:outline-none focus:border-blue-500">
+                            </div>
+                            <button onclick="generateWeeklyReturnReport()" class="btn-primary text-white px-6 py-2 rounded-lg">
+                                <i class="fas fa-clipboard-list"></i> Generate Laporan
+                            </button>
+                            <button onclick="printReport('weeklyReturnReport')" class="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg">
+                                <i class="fas fa-print"></i> Cetak
+                            </button>
+                        </div>
+                        <div id="weeklyReturnReportContent">
+                            <!-- Report content will be generated here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monthly Return Report -->
+                <div id="monthlyReturnReport" class="page hidden">
+                    <h2 class="text-3xl font-bold mb-6 text-gray-800">Laporan Pengembalian Bulanan</h2>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <div class="flex justify-between items-center mb-6 no-print">
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Pilih Bulan</label>
+                                <input type="month" id="monthlyReturnReportMonth" class="px-4 py-2 border rounded-lg focus:outline-none focus:border-blue-500">
+                            </div>
+                            <button onclick="generateMonthlyReturnReport()" class="btn-primary text-white px-6 py-2 rounded-lg">
+                                <i class="fas fa-clipboard-check"></i> Generate Laporan
+                            </button>
+                            <button onclick="printReport('monthlyReturnReport')" class="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg">
+                                <i class="fas fa-print"></i> Cetak
+                            </button>
+                        </div>
+                        <div id="monthlyReturnReportContent">
+                            <!-- Report content will be generated here -->
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Add Book Modal -->
+    <div id="addBookModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('addBookModal')">&times;</span>
+            <h3 class="text-xl font-bold mb-4">Tambah Buku Baru</h3>
+            <form id="modalAddBookForm" class="space-y-4">
+                <input type="text" placeholder="Kode Buku" class="w-full px-3 py-2 border rounded-lg" required>
+                <input type="text" placeholder="Judul Buku" class="w-full px-3 py-2 border rounded-lg" required>
+                <input type="text" placeholder="Pengarang" class="w-full px-3 py-2 border rounded-lg" required>
+                <input type="text" placeholder="Penerbit" class="w-full px-3 py-2 border rounded-lg" required>
+                <input type="number" placeholder="Tahun Terbit" class="w-full px-3 py-2 border rounded-lg" required>
+                <select class="w-full px-3 py-2 border rounded-lg" required>
+                    <option value="">Pilih Kategori</option>
+                    <option value="fiksi">Fiksi</option>
+                    <option value="non-fiksi">Non-Fiksi</option>
+                    <option value="pelajaran">Pelajaran</option>
+                    <option value="referensi">Referensi</option>
+                </select>
+                <input type="number" placeholder="Jumlah Stok" class="w-full px-3 py-2 border rounded-lg" required>
+                <button type="submit" class="btn-primary text-white px-6 py-2 rounded-lg w-full">Simpan</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Member Modal -->
+    <div id="addMemberModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('addMemberModal')">&times;</span>
+            <h3 class="text-xl font-bold mb-4">Tambah Anggota Baru</h3>
+            <form id="modalAddMemberForm" class="space-y-4">
+                <input type="text" placeholder="ID Anggota" class="w-full px-3 py-2 border rounded-lg" required>
+                <input type="text" placeholder="Nama Lengkap" class="w-full px-3 py-2 border rounded-lg" required>
+                <select class="w-full px-3 py-2 border rounded-lg" required>
+                    <option value="">Pilih Kelas</option>
+                    <option value="X IPA 1">X IPA 1</option>
+                    <option value="X IPA 2">X IPA 2</option>
+                    <option value="X IPS 1">X IPS 1</option>
+                    <option value="XI IPA 1">XI IPA 1</option>
+                    <option value="XI IPA 2">XI IPA 2</option>
+                    <option value="XI IPS 1">XI IPS 1</option>
+                    <option value="XII IPA 1">XII IPA 1</option>
+                    <option value="XII IPA 2">XII IPA 2</option>
+                    <option value="XII IPS 1">XII IPS 1</option>
+                </select>
+                <input type="tel" placeholder="No. HP" class="w-full px-3 py-2 border rounded-lg" required>
+                <input type="email" placeholder="Email" class="w-full px-3 py-2 border rounded-lg">
+                <button type="submit" class="btn-primary text-white px-6 py-2 rounded-lg w-full">Simpan</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Teacher Modal -->
+    <div id="addTeacherModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('addTeacherModal')">&times;</span>
+            <h3 class="text-xl font-bold mb-4">Tambah Guru Baru</h3>
+            <form id="modalAddTeacherForm" class="space-y-4">
+                <input type="text" placeholder="NIP" class="w-full px-3 py-2 border rounded-lg" required>
+                <input type="text" placeholder="Nama Lengkap" class="w-full px-3 py-2 border rounded-lg" required>
+                <input type="text" placeholder="Mata Pelajaran" class="w-full px-3 py-2 border rounded-lg" required>
+                <input type="tel" placeholder="No. HP" class="w-full px-3 py-2 border rounded-lg" required>
+                <input type="email" placeholder="Email" class="w-full px-3 py-2 border rounded-lg">
+                <button type="submit" class="btn-primary text-white px-6 py-2 rounded-lg w-full">Simpan</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Data Storage
+        let books = [{
+            id: 'BK001',
+            title: 'Laskar Pelangi',
+            author: 'Andrea Hirata',
+            publisher: 'Bentang Pustaka',
+            year: 2005,
+            category: 'fiksi',
+            stock: 5,
+            location: 'A1-01'
+        }, {
+            id: 'BK002',
+            title: 'Bumi Manusia',
+            author: 'Pramoedya Ananta Toer',
+            publisher: 'Hasta Mitra',
+            year: 1980,
+            category: 'fiksi',
+            stock: 3,
+            location: 'A1-02'
+        }, {
+            id: 'BK003',
+            title: 'Matematika Kelas XII',
+            author: 'Tim Penulis',
+            publisher: 'Erlangga',
+            year: 2020,
+            category: 'pelajaran',
+            stock: 10,
+            location: 'B2-01'
+        }, {
+            id: 'BK004',
+            title: 'Biologi SMA',
+            author: 'Dr. Biologi',
+            publisher: 'Gramedia',
+            year: 2019,
+            category: 'pelajaran',
+            stock: 8,
+            location: 'B2-02'
+        }];
+
+        let members = [{
+            id: 'M001',
+            name: 'Ahmad Fauzi',
+            class: 'XII IPA 1',
+            phone: '081234567890',
+            email: 'ahmad@email.com',
+            address: 'Jl. Merdeka No. 10'
+        }, {
+            id: 'M002',
+            name: 'Siti Nurhaliza',
+            class: 'XI IPS 1',
+            phone: '081234567891',
+            email: 'siti@email.com',
+            address: 'Jl. Sudirman No. 15'
+        }, {
+            id: 'M003',
+            name: 'Budi Santoso',
+            class: 'X IPA 2',
+            phone: '081234567892',
+            email: 'budi@email.com',
+            address: 'Jl. Diponegoro No. 20'
+        }];
+
+        let teachers = [{
+            nip: '196801011990031001',
+            name: 'Drs. Suryanto, M.Pd',
+            subject: 'Matematika',
+            phone: '081234567893',
+            email: 'suryanto@email.com',
+            address: 'Jl. Pendidikan No. 5'
+        }, {
+            nip: '197005051995122001',
+            name: 'Dr. Sari Wijaya, S.Si',
+            subject: 'Biologi',
+            phone: '081234567894',
+            email: 'sari@email.com',
+            address: 'Jl. Guru No. 8'
+        }, {
+            nip: '196512121990031002',
+            name: 'Dra. Ningsih, M.Pd',
+            subject: 'Bahasa Indonesia',
+            phone: '081234567895',
+            email: 'ningsih@email.com',
+            address: 'Jl. Sastra No. 12'
+        }];
+
+        let borrowings = [{
+            id: 'P001',
+            memberId: 'M001',
+            memberName: 'Ahmad Fauzi',
+            bookId: 'BK003',
+            bookTitle: 'Matematika Kelas XII',
+            borrowDate: '2024-01-15',
+            returnDate: '2024-01-29',
+            actualReturnDate: null,
+            status: 'dipinjam'
+        }, {
+            id: 'P002',
+            memberId: 'M002',
+            memberName: 'Siti Nurhaliza',
+            bookId: 'BK004',
+            bookTitle: 'Biologi SMA',
+            borrowDate: '2024-01-10',
+            returnDate: '2024-01-24',
+            actualReturnDate: '2024-01-20',
+            status: 'dikembalikan'
+        }, {
+            id: 'P003',
+            memberId: 'M003',
+            memberName: 'Budi Santoso',
+            bookId: 'BK001',
+            bookTitle: 'Laskar Pelangi',
+            borrowDate: '2024-01-20',
+            returnDate: '2024-02-03',
+            actualReturnDate: null,
+            status: 'dipinjam'
+        }];
+
+        let fines = [{
+            id: 'D001',
+            memberId: 'M001',
+            memberName: 'Ahmad Fauzi',
+            bookTitle: 'Matematika Kelas XII',
+            type: 'Keterlambatan',
+            amount: 5000,
+            status: 'belum_bayar'
+        }, {
+            id: 'D002',
+            memberId: 'M002',
+            memberName: 'Siti Nurhaliza',
+            bookTitle: 'Biologi SMA',
+            type: 'Kerusakan Ringan',
+            amount: 10000,
+            status: 'lunas'
+        }];
+
+        let currentUser = null;
+        let users = [{
+            username: 'admin',
+            password: 'admin123',
+            name: 'Administrator'
+        }];
+
+        // Initialize the application
+        function init() {
+            updateTime();
+            setInterval(updateTime, 1000);
+            updateMarqueeText();
+            setInterval(updateMarqueeText, 60000); // Update every minute
+
+            // Set default dates
+            const today = new Date().toISOString().split('T')[0];
+            if (document.getElementById('borrowDate')) {
+                document.getElementById('borrowDate').value = today;
+            }
+            if (document.getElementById('actualReturnDate')) {
+                document.getElementById('actualReturnDate').value = today;
+            }
+        }
+
+        // Time and Marquee functions
+        function updateTime() {
+            const now = new Date();
+            const options = {
+                timeZone: 'Asia/Jakarta',
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            };
+            const timeString = now.toLocaleDateString('id-ID', options) + ' WIB';
+            const timeElement = document.getElementById('currentTime');
+            if (timeElement) {
+                timeElement.textContent = timeString;
+            }
+        }
+
+        function updateMarqueeText() {
+            const now = new Date();
+            const hour = now.getHours();
+            let greeting = '';
+
+            if (hour < 10) {
+                greeting = 'Selamat Pagi!';
+            } else if (hour < 15) {
+                greeting = 'Selamat Siang!';
+            } else if (hour < 18) {
+                greeting = 'Selamat Sore!';
+            } else {
+                greeting = 'Selamat Malam!';
+            }
+
+            const messages = [
+                `${greeting} Selamat datang di Perpustakaan Digital SMA Negeri 1 Capkala`,
+                'Membaca adalah jendela dunia - Mari budayakan gemar membaca untuk masa depan yang cerah',
+                'Perpustakaan buka setiap hari Senin-Jumat pukul 07:00-15:00 WIB',
+                'Denda keterlambatan Rp 1.000 per hari - Mohon kembalikan buku tepat waktu'
+            ];
+
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            const marqueeElement = document.getElementById('marqueeText');
+            if (marqueeElement) {
+                marqueeElement.textContent = randomMessage;
+            }
+        }
+
+        // Authentication functions
+        document.getElementById('loginTab').addEventListener('click', function() {
+            document.getElementById('loginForm').classList.remove('hidden');
+            document.getElementById('registerForm').classList.add('hidden');
+            this.classList.add('bg-blue-500', 'text-white');
+            this.classList.remove('bg-gray-300', 'text-gray-700');
+            document.getElementById('registerTab').classList.add('bg-gray-300', 'text-gray-700');
+            document.getElementById('registerTab').classList.remove('bg-blue-500', 'text-white');
+        });
+
+        document.getElementById('registerTab').addEventListener('click', function() {
+            document.getElementById('registerForm').classList.remove('hidden');
+            document.getElementById('loginForm').classList.add('hidden');
+            this.classList.add('bg-blue-500', 'text-white');
+            this.classList.remove('bg-gray-300', 'text-gray-700');
+            document.getElementById('loginTab').classList.add('bg-gray-300', 'text-gray-700');
+            document.getElementById('loginTab').classList.remove('bg-blue-500', 'text-white');
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+
+            const user = users.find(u => u.username === username && u.password === password);
+            if (user) {
+                currentUser = user;
+                document.getElementById('loginPage').classList.add('hidden');
+                document.getElementById('mainApp').classList.remove('hidden');
+                showPage('dashboard');
+                loadAllData();
+            } else {
+                alert('Username atau password salah!');
+            }
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('regName').value;
+            const username = document.getElementById('regUsername').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+
+            if (password !== confirmPassword) {
+                alert('Password dan konfirmasi password tidak sama!');
+                return;
+            }
+
+            if (users.find(u => u.username === username)) {
+                alert('Username sudah digunakan!');
+                return;
+            }
+
+            users.push({
+                username,
+                password,
+                name
+            });
+            alert('Registrasi berhasil! Silakan login.');
+            document.getElementById('loginTab').click();
+            document.getElementById('registerForm').reset();
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            currentUser = null;
+            document.getElementById('mainApp').classList.add('hidden');
+            document.getElementById('loginPage').classList.remove('hidden');
+            document.getElementById('loginForm').reset();
+        });
+
+        // Navigation functions
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.add('hidden'));
+            document.getElementById(pageId).classList.remove('hidden');
+
+            // Load specific page data
+            if (pageId === 'bookList') loadBookList();
+            else if (pageId === 'memberList') loadMemberList();
+            else if (pageId === 'teacherList') loadTeacherList();
+            else if (pageId === 'borrowBook') loadBorrowList();
+            else if (pageId === 'fines') loadFineList();
+        }
+
+        // Data loading functions
+        function loadAllData() {
+            loadBookList();
+            loadMemberList();
+            loadTeacherList();
+            loadBorrowList();
+            loadFineList();
+            updateDashboard();
+        }
+
+        function updateDashboard() {
+            document.getElementById('totalBooks').textContent = books.length;
+            document.getElementById('totalMembers').textContent = members.length + teachers.length;
+            document.getElementById('borrowedBooks').textContent = borrowings.filter(b => b.status === 'dipinjam').length;
+            const totalFines = fines.filter(f => f.status === 'belum_bayar').reduce((sum, f) => sum + f.amount, 0);
+            document.getElementById('totalFines').textContent = totalFines.toLocaleString('id-ID');
+        }
+
+        function loadBookList() {
+            const tbody = document.getElementById('bookTableBody');
+            tbody.innerHTML = '';
+
+            books.forEach(book => {
+                const row = `
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${book.id}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${book.title}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${book.author}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${book.category}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${book.stock}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                            <button onclick="editBook('${book.id}')" class="text-blue-600 hover:text-blue-900 mr-2">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button onclick="deleteBook('${book.id}')" class="text-red-600 hover:text-red-900">
+                                <i class="fas fa-trash"></i> Hapus
+                            </button>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        function loadMemberList() {
+            const tbody = document.getElementById('memberTableBody');
+            tbody.innerHTML = '';
+
+            members.forEach(member => {
+                const row = `
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${member.id}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${member.name}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${member.class}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${member.phone}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${member.email}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                            <button onclick="editMember('${member.id}')" class="text-blue-600 hover:text-blue-900 mr-2">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button onclick="deleteMember('${member.id}')" class="text-red-600 hover:text-red-900">
+                                <i class="fas fa-trash"></i> Hapus
+                            </button>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        function loadTeacherList() {
+            const tbody = document.getElementById('teacherTableBody');
+            tbody.innerHTML = '';
+
+            teachers.forEach(teacher => {
+                const row = `
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${teacher.nip}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${teacher.name}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${teacher.subject}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${teacher.phone}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${teacher.email}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                            <button onclick="editTeacher('${teacher.nip}')" class="text-blue-600 hover:text-blue-900 mr-2">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button onclick="deleteTeacher('${teacher.nip}')" class="text-red-600 hover:text-red-900">
+                                <i class="fas fa-trash"></i> Hapus
+                            </button>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        function loadBorrowList() {
+            const tbody = document.getElementById('borrowTableBody');
+            tbody.innerHTML = '';
+
+            borrowings.forEach(borrow => {
+                const statusClass = borrow.status === 'dipinjam' ? 'bg-yellow-100 text-yellow-800' : 'bg-green-100 text-green-800';
+                const row = `
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${borrow.id}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${borrow.memberName}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${borrow.bookTitle}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${borrow.borrowDate}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${borrow.returnDate}</td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${statusClass}">
+                                ${borrow.status}
+                            </span>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        function loadFineList() {
+            const tbody = document.getElementById('fineTableBody');
+            tbody.innerHTML = '';
+
+            fines.forEach(fine => {
+                        const statusClass = fine.status === 'belum_bayar' ? 'bg-red-100 text-red-800' : 'bg-green-100 text-green-800';
+                        const row = `
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${fine.id}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${fine.memberName}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${fine.bookTitle}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${fine.type}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Rp ${fine.amount.toLocaleString('id-ID')}</td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${statusClass}">
+                                ${fine.status.replace('_', ' ')}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                            ${fine.status === 'belum_bayar' ? `
+                                <button onclick="payFine('${fine.id}')" class="text-green-600 hover:text-green-900">
+                                    <i class="fas fa-check"></i> Bayar
+                                </button>
+                            ` : ''}
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        // Form submission handlers
+        document.getElementById('addBookForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const book = {
+                id: document.getElementById('bookCode').value,
+                title: document.getElementById('bookTitle').value,
+                author: document.getElementById('bookAuthor').value,
+                publisher: document.getElementById('bookPublisher').value,
+                year: parseInt(document.getElementById('bookYear').value),
+                category: document.getElementById('bookCategory').value,
+                stock: parseInt(document.getElementById('bookStock').value),
+                location: document.getElementById('bookLocation').value
+            };
+            
+            books.push(book);
+            alert('Buku berhasil ditambahkan!');
+            this.reset();
+            loadBookList();
+            updateDashboard();
+        });
+
+        document.getElementById('addMemberForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const member = {
+                id: document.getElementById('memberId').value,
+                name: document.getElementById('memberName').value,
+                class: document.getElementById('memberClass').value,
+                phone: document.getElementById('memberPhone').value,
+                email: document.getElementById('memberEmail').value,
+                address: document.getElementById('memberAddress').value
+            };
+            
+            members.push(member);
+            alert('Anggota berhasil ditambahkan!');
+            this.reset();
+            loadMemberList();
+            updateDashboard();
+        });
+
+        document.getElementById('addTeacherForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const teacher = {
+                nip: document.getElementById('teacherNip').value,
+                name: document.getElementById('teacherName').value,
+                subject: document.getElementById('teacherSubject').value,
+                phone: document.getElementById('teacherPhone').value,
+                email: document.getElementById('teacherEmail').value,
+                address: document.getElementById('teacherAddress').value
+            };
+            
+            teachers.push(teacher);
+            alert('Guru berhasil ditambahkan!');
+            this.reset();
+            loadTeacherList();
+            updateDashboard();
+        });
+
+        document.getElementById('borrowBookForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const memberId = document.getElementById('borrowMemberId').value;
+            const bookCode = document.getElementById('borrowBookCode').value;
+            const borrowDate = document.getElementById('borrowDate').value;
+            const returnDate = document.getElementById('returnDate').value;
+            
+            const member = members.find(m => m.id === memberId);
+            const book = books.find(b => b.id === bookCode);
+            
+            if (!member) {
+                alert('Anggota tidak ditemukan!');
+                return;
+            }
+            
+            if (!book) {
+                alert('Buku tidak ditemukan!');
+                return;
+            }
+            
+            if (book.stock <= 0) {
+                alert('Stok buku tidak tersedia!');
+                return;
+            }
+            
+            const borrowId = 'P' + String(borrowings.length + 1).padStart(3, '0');
+            const borrowing = {
+                id: borrowId,
+                memberId: memberId,
+                memberName: member.name,
+                bookId: bookCode,
+                bookTitle: book.title,
+                borrowDate: borrowDate,
+                returnDate: returnDate,
+                actualReturnDate: null,
+                status: 'dipinjam'
+            };
+            
+            borrowings.push(borrowing);
+            book.stock--;
+            
+            alert('Buku berhasil dipinjam!');
+            this.reset();
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('borrowDate').value = today;
+            loadBorrowList();
+            loadBookList();
+            updateDashboard();
+        });
+
+        document.getElementById('returnBookForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const borrowId = document.getElementById('returnBorrowId').value;
+            const actualReturnDate = document.getElementById('actualReturnDate').value;
+            const condition = document.getElementById('bookCondition').value;
+            const fineAmount = parseInt(document.getElementById('fineAmount').value) || 0;
+            
+            const borrowing = borrowings.find(b => b.id === borrowId);
+            if (!borrowing) {
+                alert('ID Peminjaman tidak ditemukan!');
+                return;
+            }
+            
+            if (borrowing.status === 'dikembalikan') {
+                alert('Buku sudah dikembalikan!');
+                return;
+            }
+            
+            borrowing.actualReturnDate = actualReturnDate;
+            borrowing.status = 'dikembalikan';
+            
+            const book = books.find(b => b.id === borrowing.bookId);
+            if (book) {
+                book.stock++;
+            }
+            
+            if (fineAmount > 0) {
+                const fineId = 'D' + String(fines.length + 1).padStart(3, '0');
+                let fineType = 'Keterlambatan';
+                if (condition === 'rusak_ringan') fineType = 'Kerusakan Ringan';
+                else if (condition === 'rusak_berat') fineType = 'Kerusakan Berat';
+                else if (condition === 'hilang') fineType = 'Buku Hilang';
+                
+                const fine = {
+                    id: fineId,
+                    memberId: borrowing.memberId,
+                    memberName: borrowing.memberName,
+                    bookTitle: borrowing.bookTitle,
+                    type: fineType,
+                    amount: fineAmount,
+                    status: 'belum_bayar'
+                };
+                
+                fines.push(fine);
+            }
+            
+            alert('Buku berhasil dikembalikan!');
+            this.reset();
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('actualReturnDate').value = today;
+            document.getElementById('fineAmount').value = '';
+            loadBorrowList();
+            loadBookList();
+            loadFineList();
+            updateDashboard();
+        });
+
+        // Calculate fine based on return date
+        document.getElementById('returnBorrowId').addEventListener('change', function() {
+            const borrowId = this.value;
+            const borrowing = borrowings.find(b => b.id === borrowId);
+            
+            if (borrowing && borrowing.status === 'dipinjam') {
+                const returnDate = new Date(borrowing.returnDate);
+                const today = new Date();
+                const diffTime = today - returnDate;
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                
+                if (diffDays > 0) {
+                    const fine = diffDays * 1000; // Rp 1000 per day
+                    document.getElementById('fineAmount').value = fine;
+                } else {
+                    document.getElementById('fineAmount').value = 0;
+                }
+            }
+        });
+
+        // Additional fine based on condition
+        document.getElementById('bookCondition').addEventListener('change', function() {
+            const condition = this.value;
+            let additionalFine = 0;
+            
+            if (condition === 'rusak_ringan') additionalFine = 5000;
+            else if (condition === 'rusak_berat') additionalFine = 15000;
+            else if (condition === 'hilang') additionalFine = 50000;
+            
+            const currentFine = parseInt(document.getElementById('fineAmount').value) || 0;
+            const baseFine = currentFine - (currentFine > 50000 ? 50000 : currentFine > 15000 ? 15000 : currentFine > 5000 ? 5000 : 0);
+            document.getElementById('fineAmount').value = baseFine + additionalFine;
+        });
+
+        // Search function
+        function searchBooks() {
+            const title = document.getElementById('searchTitle').value.toLowerCase();
+            const author = document.getElementById('searchAuthor').value.toLowerCase();
+            const category = document.getElementById('searchCategory').value;
+            
+            const results = books.filter(book => {
+                return (title === '' || book.title.toLowerCase().includes(title)) &&
+                       (author === '' || book.author.toLowerCase().includes(author)) &&
+                       (category === '' || book.category === category);
+            });
+            
+            const resultsDiv = document.getElementById('searchResults');
+            if (results.length === 0) {
+                resultsDiv.innerHTML = '<p class="text-gray-500 text-center py-8">Tidak ada buku yang ditemukan.</p>';
+                return;
+            }
+            
+            let html = '<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">';
+            results.forEach(book => {
+                html += `
+                    <div class="bg-white p-4 rounded-lg shadow card-hover">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d3314772-ce84-4821-bec9-d9980039072c.png" alt="Cover buku ${book.title} dengan desain menarik sesuai genre ${book.category}" class="w-full h-48 object-cover rounded mb-3">
+                        <h4 class="font-bold text-lg mb-2">${book.title}</h4>
+                        <p class="text-gray-600 mb-1">Pengarang: ${book.author}</p>
+                        <p class="text-gray-600 mb-1">Penerbit: ${book.publisher}</p>
+                        <p class="text-gray-600 mb-1">Tahun: ${book.year}</p>
+                        <p class="text-gray-600 mb-1">Kategori: ${book.category}</p>
+                        <p class="text-gray-600 mb-1">Stok: ${book.stock}</p>
+                        <p class="text-gray-600">Lokasi: ${book.location}</p>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            resultsDiv.innerHTML = html;
+        }
+
+        // CRUD operations
+        function editBook(bookId) {
+            const book = books.find(b => b.id === bookId);
+            if (book) {
+                document.getElementById('bookCode').value = book.id;
+                document.getElementById('bookTitle').value = book.title;
+                document.getElementById('bookAuthor').value = book.author;
+                document.getElementById('bookPublisher').value = book.publisher;
+                document.getElementById('bookYear').value = book.year;
+                document.getElementById('bookCategory').value = book.category;
+                document.getElementById('bookStock').value = book.stock;
+                document.getElementById('bookLocation').value = book.location;
+                showPage('addBook');
+            }
+        }
+
+        function deleteBook(bookId) {
+            if (confirm('Apakah Anda yakin ingin menghapus buku ini?')) {
+                const index = books.findIndex(b => b.id === bookId);
+                if (index > -1) {
+                    books.splice(index, 1);
+                    loadBookList();
+                    updateDashboard();
+                    alert('Buku berhasil dihapus!');
+                }
+            }
+        }
+
+        function editMember(memberId) {
+            const member = members.find(m => m.id === memberId);
+            if (member) {
+                document.getElementById('memberId').value = member.id;
+                document.getElementById('memberName').value = member.name;
+                document.getElementById('memberClass').value = member.class;
+                document.getElementById('memberPhone').value = member.phone;
+                document.getElementById('memberEmail').value = member.email;
+                document.getElementById('memberAddress').value = member.address;
+                showPage('addMember');
+            }
+        }
+
+        function deleteMember(memberId) {
+            if (confirm('Apakah Anda yakin ingin menghapus anggota ini?')) {
+                const index = members.findIndex(m => m.id === memberId);
+                if (index > -1) {
+                    members.splice(index, 1);
+                    loadMemberList();
+                    updateDashboard();
+                    alert('Anggota berhasil dihapus!');
+                }
+            }
+        }
+
+        function editTeacher(teacherNip) {
+            const teacher = teachers.find(t => t.nip === teacherNip);
+            if (teacher) {
+                document.getElementById('teacherNip').value = teacher.nip;
+                document.getElementById('teacherName').value = teacher.name;
+                document.getElementById('teacherSubject').value = teacher.subject;
+                document.getElementById('teacherPhone').value = teacher.phone;
+                document.getElementById('teacherEmail').value = teacher.email;
+                document.getElementById('teacherAddress').value = teacher.address;
+                showPage('addTeacher');
+            }
+        }
+
+        function deleteTeacher(teacherNip) {
+            if (confirm('Apakah Anda yakin ingin menghapus guru ini?')) {
+                const index = teachers.findIndex(t => t.nip === teacherNip);
+                if (index > -1) {
+                    teachers.splice(index, 1);
+                    loadTeacherList();
+                    updateDashboard();
+                    alert('Guru berhasil dihapus!');
+                }
+            }
+        }
+
+        function payFine(fineId) {
+            if (confirm('Konfirmasi pembayaran denda?')) {
+                const fine = fines.find(f => f.id === fineId);
+                if (fine) {
+                    fine.status = 'lunas';
+                    loadFineList();
+                    updateDashboard();
+                    alert('Denda berhasil dibayar!');
+                }
+            }
+        }
+
+        // Modal functions
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Report functions
+        function generateWeeklyBorrowReport() {
+            const week = document.getElementById('weeklyReportWeek').value;
+            if (!week) {
+                alert('Pilih minggu terlebih dahulu!');
+                return;
+            }
+            
+            const [year, weekNum] = week.split('-W');
+            const startDate = new Date(year, 0, 1 + (weekNum - 1) * 7);
+            const endDate = new Date(startDate);
+            endDate.setDate(endDate.getDate() + 6);
+            
+            const weeklyBorrows = borrowings.filter(b => {
+                const borrowDate = new Date(b.borrowDate);
+                return borrowDate >= startDate && borrowDate <= endDate;
+            });
+            
+            generateBorrowReport(weeklyBorrows, 'weeklyBorrowReportContent', 'Mingguan', `${startDate.toLocaleDateString('id-ID')} - ${endDate.toLocaleDateString('id-ID')}`);
+        }
+
+        function generateMonthlyBorrowReport() {
+            const month = document.getElementById('monthlyReportMonth').value;
+            if (!month) {
+                alert('Pilih bulan terlebih dahulu!');
+                return;
+            }
+            
+            const [year, monthNum] = month.split('-');
+            const startDate = new Date(year, monthNum - 1, 1);
+            const endDate = new Date(year, monthNum, 0);
+            
+            const monthlyBorrows = borrowings.filter(b => {
+                const borrowDate = new Date(b.borrowDate);
+                return borrowDate >= startDate && borrowDate <= endDate;
+            });
+            
+            const monthNames = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+            generateBorrowReport(monthlyBorrows, 'monthlyBorrowReportContent', 'Bulanan', `${monthNames[monthNum - 1]} ${year}`);
+        }
+
+        function generateBorrowReport(data, contentId, type, period) {
+            const content = document.getElementById(contentId);
+            
+            let html = `
+                <div class="print-only">
+                    <div class="text-center mb-6">
+                        <h1 class="text-2xl font-bold">PERPUSTAKAAN DIGITAL</h1>
+                        <h2 class="text-xl">SMA NEGERI 1 CAPKALA</h2>
+                        <p>Kabupaten Bengkayang, Kalimantan Barat</p>
+                        <hr class="my-4">
+                        <h3 class="text-lg font-bold">LAPORAN PEMINJAMAN ${type.toUpperCase()}</h3>
+                        <p>Periode: ${period}</p>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <h4 class="text-lg font-bold mb-2">Laporan Peminjaman ${type}</h4>
+                    <p class="text-gray-600">Periode: ${period}</p>
+                    <p class="text-gray-600">Total Peminjaman: ${data.length}</p>
+                </div>
+                
+                <table class="w-full table-striped border">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="border px-4 py-2 text-left">No</th>
+                            <th class="border px-4 py-2 text-left">ID Pinjam</th>
+                            <th class="border px-4 py-2 text-left">Tanggal</th>
+                            <th class="border px-4 py-2 text-left">Anggota</th>
+                            <th class="border px-4 py-2 text-left">Buku</th>
+                            <th class="border px-4 py-2 text-left">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            data.forEach((borrow, index) => {
+                html += `
+                    <tr>
+                        <td class="border px-4 py-2">${index + 1}</td>
+                        <td class="border px-4 py-2">${borrow.id}</td>
+                        <td class="border px-4 py-2">${new Date(borrow.borrowDate).toLocaleDateString('id-ID')}</td>
+                        <td class="border px-4 py-2">${borrow.memberName}</td>
+                        <td class="border px-4 py-2">${borrow.bookTitle}</td>
+                        <td class="border px-4 py-2">${borrow.status}</td>
+                    </tr>
+                `;
+            });
+            
+            html += `
+                    </tbody>
+                </table>
+                
+                <div class="print-only mt-8">
+                    <div class="flex justify-between">
+                        <div></div>
+                        <div class="text-center">
+                            <p>Bengkayang, ${new Date().toLocaleDateString('id-ID')}</p>
+                            <p class="mb-16">Kepala Perpustakaan</p>
+                            <p class="underline">${currentUser.name}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            content.innerHTML = html;
+        }
+
+        function generateWeeklyReturnReport() {
+            const week = document.getElementById('weeklyReturnReportWeek').value;
+            if (!week) {
+                alert('Pilih minggu terlebih dahulu!');
+                return;
+            }
+            
+            const [year, weekNum] = week.split('-W');
+            const startDate = new Date(year, 0, 1 + (weekNum - 1) * 7);
+            const endDate = new Date(startDate);
+            endDate.setDate(endDate.getDate() + 6);
+            
+            const weeklyReturns = borrowings.filter(b => {
+                if (!b.actualReturnDate) return false;
+                const returnDate = new Date(b.actualReturnDate);
+                return returnDate >= startDate && returnDate <= endDate;
+            });
+            
+            generateReturnReport(weeklyReturns, 'weeklyReturnReportContent', 'Mingguan', `${startDate.toLocaleDateString('id-ID')} - ${endDate.toLocaleDateString('id-ID')}`);
+        }
+
+        function generateMonthlyReturnReport() {
+            const month = document.getElementById('monthlyReturnReportMonth').value;
+            if (!month) {
+                alert('Pilih bulan terlebih dahulu!');
+                return;
+            }
+            
+            const [year, monthNum] = month.split('-');
+            const startDate = new Date(year, monthNum - 1, 1);
+            const endDate = new Date(year, monthNum, 0);
+            
+            const monthlyReturns = borrowings.filter(b => {
+                if (!b.actualReturnDate) return false;
+                const returnDate = new Date(b.actualReturnDate);
+                return returnDate >= startDate && returnDate <= endDate;
+            });
+            
+            const monthNames = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+            generateReturnReport(monthlyReturns, 'monthlyReturnReportContent', 'Bulanan', `${monthNames[monthNum - 1]} ${year}`);
+        }
+
+        function generateReturnReport(data, contentId, type, period) {
+            const content = document.getElementById(contentId);
+            
+            let html = `
+                <div class="print-only">
+                    <div class="text-center mb-6">
+                        <h1 class="text-2xl font-bold">PERPUSTAKAAN DIGITAL</h1>
+                        <h2 class="text-xl">SMA NEGERI 1 CAPKALA</h2>
+                        <p>Kabupaten Bengkayang, Kalimantan Barat</p>
+                        <hr class="my-4">
+                        <h3 class="text-lg font-bold">LAPORAN PENGEMBALIAN ${type.toUpperCase()}</h3>
+                        <p>Periode: ${period}</p>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <h4 class="text-lg font-bold mb-2">Laporan Pengembalian ${type}</h4>
+                    <p class="text-gray-600">Periode: ${period}</p>
+                    <p class="text-gray-600">Total Pengembalian: ${data.length}</p>
+                </div>
+                
+                <table class="w-full table-striped border">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="border px-4 py-2 text-left">No</th>
+                            <th class="border px-4 py-2 text-left">ID Pinjam</th>
+                            <th class="border px-4 py-2 text-left">Tanggal Kembali</th>
+                            <th class="border px-4 py-2 text-left">Anggota</th>
+                            <th class="border px-4 py-2 text-left">Buku</th>
+                            <th class="border px-4 py-2 text-left">Keterlambatan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            data.forEach((borrow, index) => {
+                const returnDate = new Date(borrow.returnDate);
+                const actualReturnDate = new Date(borrow.actualReturnDate);
+                const diffTime = actualReturnDate - returnDate;
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                const lateness = diffDays > 0 ? `${diffDays} hari` : 'Tepat waktu';
+                
+                html += `
+                    <tr>
+                        <td class="border px-4 py-2">${index + 1}</td>
+                        <td class="border px-4 py-2">${borrow.id}</td>
+                        <td class="border px-4 py-2">${actualReturnDate.toLocaleDateString('id-ID')}</td>
+                        <td class="border px-4 py-2">${borrow.memberName}</td>
+                        <td class="border px-4 py-2">${borrow.bookTitle}</td>
+                        <td class="border px-4 py-2">${lateness}</td>
+                    </tr>
+                `;
+            });
+            
+            html += `
+                    </tbody>
+                </table>
+                
+                <div class="print-only mt-8">
+                    <div class="flex justify-between">
+                        <div></div>
+                        <div class="text-center">
+                            <p>Bengkayang, ${new Date().toLocaleDateString('id-ID')}</p>
+                            <p class="mb-16">Kepala Perpustakaan</p>
+                            <p class="underline">${currentUser.name}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            content.innerHTML = html;
+        }
+
+        function printReport(reportId) {
+            window.print();
+        }
+
+        // Initialize the application when the page loads
+        window.addEventListener('load', init);
+    </script>
+</body>
+
+</html>
